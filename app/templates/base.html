@@ -1,37 +1,99 @@
 <!DOCTYPE html>
-<html lang="pt-br" data-bs-theme="dark">
-
+<html lang="pt-BR" class="h-full">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>{% block title %}{% endblock %}</title>
-
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css">
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.3.0/font/bootstrap-icons.css">
+  <title>{% block title %}SGE{% endblock %}</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          animation: {
+            'fade-in': 'fadeIn 0.4s ease-out both',
+          },
+          keyframes: {
+            fadeIn: {
+              '0%': { opacity: '0', transform: 'translateY(8px)' },
+              '100%': { opacity: '1', transform: 'translateY(0)' },
+            },
+          },
+        },
+      },
+    }
+  </script>
+  <style type="text/tailwindcss">
+    input:-webkit-autofill,
+    input:-webkit-autofill:hover,
+    input:-webkit-autofill:focus,
+    select:-webkit-autofill {
+      -webkit-box-shadow: 0 0 0px 1000px #1e293b inset;
+      -webkit-text-fill-color: #e2e8f0;
+    }
+    .sge-form p { @apply mb-5; }
+    .sge-form label { @apply block text-sm font-medium text-slate-300 mb-1.5; }
+    .sge-form input[type="text"],
+    .sge-form input[type="number"],
+    .sge-form input[type="email"],
+    .sge-form input[type="password"],
+    .sge-form input[type="url"],
+    .sge-form input[type="date"],
+    .sge-form textarea,
+    .sge-form select {
+      @apply w-full px-3.5 py-2.5 bg-slate-800 border border-slate-700 text-slate-100 placeholder-slate-500 text-sm rounded-xl transition-all duration-200 focus:outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 hover:border-slate-600;
+    }
+    .sge-form select { background-color: #1e293b; }
+    .sge-form select option { background-color: #1e293b; color: #e2e8f0; }
+    .sge-form .helptext { @apply block text-xs text-slate-500 mt-1; }
+    .sge-form ul.errorlist { @apply list-none p-0 m-0; }
+    .sge-form ul.errorlist li { @apply text-xs text-red-400 mt-1; }
+    ::-webkit-scrollbar { width: 5px; height: 5px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: #334155; border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: #475569; }
+  </style>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
 </head>
+<body class="h-full bg-gray-950 text-slate-100 font-sans antialiased">
 
-<body>
+{% include 'components/_sidebar.html' %}
+
+{% if user.is_authenticated %}
+<div class="flex flex-col min-h-screen">
   {% include 'components/_header.html' %}
+  <main class="flex-1 p-4 sm:p-6 lg:p-8 animate-fade-in">
+{% else %}
+<main>
+{% endif %}
 
-  <div class="container-fluid">
-    {% if user.is_authenticated %}
-      {% include 'components/_sidebar.html' %}
-    {% endif %}
+{% block content %}{% endblock %}
 
-      <div class="col py-3">
-
-        <div class="container mt-4">
-          <main>
-            {% block content %}
-            {% endblock %}
-          </main>
-        </div>
-
-      </div>
-    </div>
-  </div>
+{% if user.is_authenticated %}
+  </main>
   {% include 'components/_footer.html' %}
-</body>
+</div>
+<script>
+  function toggleSidebar() {
+    const sidebar = document.getElementById('app-sidebar');
+    const overlay = document.getElementById('sidebar-overlay');
+    sidebar.classList.toggle('-translate-x-full');
+    overlay.classList.toggle('hidden');
+    document.body.classList.toggle('overflow-hidden');
+  }
+  function closeSidebar() {
+    const sidebar = document.getElementById('app-sidebar');
+    const overlay = document.getElementById('sidebar-overlay');
+    sidebar.classList.add('-translate-x-full');
+    overlay.classList.add('hidden');
+    document.body.classList.remove('overflow-hidden');
+  }
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape') closeSidebar();
+  });
+</script>
+{% else %}
+</main>
+{% endif %}
 
+</body>
 </html>

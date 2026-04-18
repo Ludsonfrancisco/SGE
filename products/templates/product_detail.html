@@ -1,22 +1,72 @@
 {% extends 'base.html' %}
 
-{% block content %}
-  <div class="container mt-4">
-    <h3 class="display-4">Detalhes do Produto</h3>
+{% block title %}SGE - Produto #{{ object.id }}{% endblock %}
 
-    <div class="card">
-      <div class="card-body">
-        <h3 class="card-title">{{ object.title }}</h3>
-        <p class="card-text">Categoria: {{ object.category }}</p>
-        <p class="card-text">Marca: {{ object.brand }}</p>
-        <p class="card-text">{{ object.description }}</p>
-        <p class="card-text">Número de Série: <strong>{{ object.serie_number }}</strong></p>
-        <p class="card-text">Preço de Custo: <strong>R$ {{ object.cost_price }}</strong></p>
-        <p class="card-text">Preço de Venda: <strong>R$ {{ object.selling_price }}</strong></p>
-        <p class="card-text">Quantidade em Estoque: <strong>{{ object.quantity }}</strong></p>
+{% block content %}
+<div class="max-w-2xl">
+  <div class="flex items-center gap-3 mb-6">
+    <a href="{% url 'product_list' %}" class="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition-all">
+      <i class="bi bi-arrow-left text-lg"></i>
+    </a>
+    <h1 class="text-lg font-semibold text-white flex items-center gap-2">
+      <i class="bi bi-box-seam text-indigo-400"></i> Detalhes do Produto
+    </h1>
+  </div>
+
+  <div class="bg-slate-900/80 border border-slate-700/50 rounded-2xl p-6 space-y-4">
+    <div>
+      <p class="text-xs text-slate-500 uppercase tracking-wide font-medium mb-1">Título</p>
+      <p class="text-white font-semibold text-lg">{{ object.title }}</p>
+    </div>
+    <div class="grid grid-cols-2 gap-4">
+      <div>
+        <p class="text-xs text-slate-500 uppercase tracking-wide font-medium mb-1">Categoria</p>
+        <p class="text-slate-200">{{ object.category }}</p>
+      </div>
+      <div>
+        <p class="text-xs text-slate-500 uppercase tracking-wide font-medium mb-1">Marca</p>
+        <p class="text-slate-200">{{ object.brand }}</p>
       </div>
     </div>
-
-    <a href="{% url 'product_list' %}" class="btn btn-secondary mt-3">Voltar para a Lista de Produtos</a>
+    {% if object.description %}
+    <div>
+      <p class="text-xs text-slate-500 uppercase tracking-wide font-medium mb-1">Descrição</p>
+      <p class="text-slate-300 leading-relaxed">{{ object.description }}</p>
+    </div>
+    {% endif %}
+    <div class="grid grid-cols-2 gap-4">
+      <div>
+        <p class="text-xs text-slate-500 uppercase tracking-wide font-medium mb-1">Nº de Série</p>
+        <p class="text-slate-200 font-mono">{{ object.serie_number }}</p>
+      </div>
+      <div>
+        <p class="text-xs text-slate-500 uppercase tracking-wide font-medium mb-1">Estoque</p>
+        <span class="px-2.5 py-1 rounded-full text-sm font-semibold bg-indigo-500/10 text-indigo-300">{{ object.quantity }}</span>
+      </div>
+    </div>
+    <div class="grid grid-cols-2 gap-4 pt-4 border-t border-slate-800/60">
+      <div>
+        <p class="text-xs text-slate-500 uppercase tracking-wide font-medium mb-1">Preço de Custo</p>
+        <p class="text-rose-400 font-semibold text-lg">R$ {{ object.cost_price }}</p>
+      </div>
+      <div>
+        <p class="text-xs text-slate-500 uppercase tracking-wide font-medium mb-1">Preço de Venda</p>
+        <p class="text-emerald-400 font-semibold text-lg">R$ {{ object.selling_price }}</p>
+      </div>
+    </div>
   </div>
+
+  <div class="flex items-center gap-3 mt-4">
+    <a href="{% url 'product_list' %}"
+      class="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-semibold text-slate-300 bg-slate-800 border border-slate-700 hover:bg-slate-700 transition-all">
+      <i class="bi bi-arrow-left"></i> Voltar
+    </a>
+    {% if perms.products.change_product %}
+    <a href="{% url 'product_update' object.id %}"
+      class="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-semibold text-white bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-500 hover:to-violet-500 transition-all">
+      <i class="bi bi-pencil"></i> Editar
+    </a>
+    {% endif %}
+  </div>
+</div>
 {% endblock %}

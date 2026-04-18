@@ -13,8 +13,7 @@ def home(request):
     graphic_product_brand_metric = metrics.get_graphic_product_brand_metric()
     daily_sales_data = metrics.get_daily_sales_data()
     daily_sales_quantity_data = metrics.get_daily_sales_quantity_data()
-    ai_result = AIResult.objects.first()
-    ai_result = ai_result.result if ai_result else ''
+    ai_result_obj = AIResult.objects.first()
 
     context = {
         'product_metrics': product_metrics,
@@ -23,7 +22,8 @@ def home(request):
         'product_count_by_brand': json.dumps(graphic_product_brand_metric),
         'daily_sales_data': json.dumps(daily_sales_data),
         'daily_sales_quantity_data': json.dumps(daily_sales_quantity_data),
-        'ai_result': ai_result,
+        'ai_result': ai_result_obj.result if ai_result_obj else '',
+        'ai_result_obj': ai_result_obj,
     }
 
     return render(request, 'home.html', context)

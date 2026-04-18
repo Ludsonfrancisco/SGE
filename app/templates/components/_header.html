@@ -1,5 +1,20 @@
-<nav class="navbar navbar-expand-lg navbar-light bg-dark">
-  <div class="container-fluid">
-    <a class="navbar-brand text-white" href="{% url 'home' %}">Sistema de Gestão de Estoque (SGE)</a>
+<header class="sticky top-0 z-10 flex items-center gap-4 px-4 sm:px-6 lg:px-8 h-14 bg-gray-950/80 backdrop-blur-md border-b border-slate-800/60 shrink-0">
+  <!-- Menu toggle (all screen sizes) -->
+  <button
+    onclick="toggleSidebar()"
+    class="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition-all"
+    aria-label="Abrir menu">
+    <i class="bi bi-list text-xl"></i>
+  </button>
+
+  <!-- Page title slot (filled per-page if needed) -->
+  <div class="flex-1"></div>
+
+  <!-- Right side -->
+  <div class="flex items-center gap-3">
+    <span class="hidden sm:flex items-center gap-2 text-xs text-slate-500">
+      <i class="bi bi-circle-fill text-emerald-500" style="font-size:6px"></i>
+      Sistema online
+    </span>
   </div>
-</nav>
+</header>

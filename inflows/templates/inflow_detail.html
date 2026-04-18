@@ -1,18 +1,46 @@
 {% extends 'base.html' %}
 
-{% block content %}
-  <div class="container mt-4">
-    <h3 class="display-4">Detalhes da Entrada</h3>
+{% block title %}SGE - Entrada #{{ object.id }}{% endblock %}
 
-    <div class="card">
-      <div class="card-body">
-        <h3 class="card-title">{{ object.product }}</h3>
-        <p class="card-text">Fornecedor: <strong>{{ object.supplier }}</strong></p>
-        <p class="card-text">Quantidade: <strong>{{ object.quantity }}</strong></p>
-        <p class="card-text">{{ object.description }}</p>
+{% block content %}
+<div class="max-w-2xl">
+  <div class="flex items-center gap-3 mb-6">
+    <a href="{% url 'inflow_list' %}" class="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition-all">
+      <i class="bi bi-arrow-left text-lg"></i>
+    </a>
+    <h1 class="text-lg font-semibold text-white flex items-center gap-2">
+      <i class="bi bi-arrow-down-left-square text-indigo-400"></i> Detalhes da Entrada
+    </h1>
+  </div>
+
+  <div class="bg-slate-900/80 border border-slate-700/50 rounded-2xl p-6 space-y-4">
+    <div>
+      <p class="text-xs text-slate-500 uppercase tracking-wide font-medium mb-1">Produto</p>
+      <p class="text-white font-semibold text-lg">{{ object.product }}</p>
+    </div>
+    <div class="grid grid-cols-2 gap-4">
+      <div>
+        <p class="text-xs text-slate-500 uppercase tracking-wide font-medium mb-1">Fornecedor</p>
+        <p class="text-slate-200">{{ object.supplier }}</p>
+      </div>
+      <div>
+        <p class="text-xs text-slate-500 uppercase tracking-wide font-medium mb-1">Quantidade</p>
+        <span class="px-2.5 py-1 rounded-full text-sm font-semibold bg-emerald-500/10 text-emerald-300">+{{ object.quantity }}</span>
       </div>
     </div>
-
-    <a href="{% url 'inflow_list' %}" class="btn btn-secondary mt-3">Voltar para a Lista de Entradas</a>
+    {% if object.description %}
+    <div>
+      <p class="text-xs text-slate-500 uppercase tracking-wide font-medium mb-1">Observação</p>
+      <p class="text-slate-300 leading-relaxed">{{ object.description }}</p>
+    </div>
+    {% endif %}
   </div>
+
+  <div class="mt-4">
+    <a href="{% url 'inflow_list' %}"
+      class="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-semibold text-slate-300 bg-slate-800 border border-slate-700 hover:bg-slate-700 transition-all">
+      <i class="bi bi-arrow-left"></i> Voltar
+    </a>
+  </div>
+</div>
 {% endblock %}

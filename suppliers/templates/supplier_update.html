@@ -1,19 +1,33 @@
 {% extends 'base.html' %}
 
+{% block title %}SGE - Editar Fornecedor{% endblock %}
+
 {% block content %}
-  <div class="container mt-4">
-    <h3 class="display-4">Editar Fornecedor</h3>
-
-    <div class="card">
-      <div class="card-body">
-        <form method="post" class="form">
-          {% csrf_token %}
-          {{ form.as_p }}
-          <button type="submit" class="btn btn-primary">Salvar Fornecedor</button>
-        </form>
-      </div>
-    </div>
-
-    <a href="{% url 'supplier_list' %}" class="btn btn-secondary mt-3">Cancelar e Voltar para a Lista de Fornecedores</a>
+<div class="max-w-2xl">
+  <div class="flex items-center gap-3 mb-6">
+    <a href="{% url 'supplier_list' %}" class="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition-all">
+      <i class="bi bi-arrow-left text-lg"></i>
+    </a>
+    <h1 class="text-lg font-semibold text-white flex items-center gap-2">
+      <i class="bi bi-pencil text-amber-400"></i> Editar Fornecedor
+    </h1>
   </div>
+
+  <div class="bg-slate-900/80 border border-slate-700/50 rounded-2xl p-6">
+    <form method="post" class="sge-form">
+      {% csrf_token %}
+      {{ form.as_p }}
+      <div class="flex items-center gap-3 pt-2 border-t border-slate-800/60 mt-6">
+        <button type="submit"
+          class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold text-white bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-500 hover:to-violet-500 shadow-lg shadow-indigo-500/20 transition-all">
+          <i class="bi bi-check-lg"></i> Salvar Fornecedor
+        </button>
+        <a href="{% url 'supplier_list' %}"
+          class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold text-slate-300 bg-slate-800 border border-slate-700 hover:bg-slate-700 transition-all">
+          Cancelar
+        </a>
+      </div>
+    </form>
+  </div>
+</div>
 {% endblock %}

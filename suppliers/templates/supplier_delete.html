@@ -1,20 +1,42 @@
 {% extends 'base.html' %}
 
+{% block title %}SGE - Excluir Fornecedor{% endblock %}
+
 {% block content %}
-  <div class="container mt-4">
-    <h3 class="display-4">Deletar Fornecedor</h3>
+<div class="max-w-lg">
+  <div class="flex items-center gap-3 mb-6">
+    <a href="{% url 'supplier_list' %}" class="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition-all">
+      <i class="bi bi-arrow-left text-lg"></i>
+    </a>
+    <h1 class="text-lg font-semibold text-white flex items-center gap-2">
+      <i class="bi bi-trash text-red-400"></i> Excluir Fornecedor
+    </h1>
+  </div>
 
-    <div class="card">
-      <div class="card-body">
-        <p class="card-text">Tem certeza de que deseja excluir o fornecedor <strong>{{ object.name }}</strong>?</p>
-
-        <form method="post">
-          {% csrf_token %}
-          <button type="submit" class="btn btn-danger">Deletar</button>
-        </form>
-        
-        <a href="{% url 'supplier_list' %}" class="btn btn-secondary mt-3">Cancelar e Voltar para a Lista de Fornecedores</a>
+  <div class="bg-slate-900/80 border border-red-900/40 rounded-2xl p-6">
+    <div class="flex items-start gap-4 mb-6">
+      <div class="w-10 h-10 rounded-xl bg-red-500/10 flex items-center justify-center shrink-0 mt-0.5">
+        <i class="bi bi-exclamation-triangle text-red-400"></i>
+      </div>
+      <div>
+        <p class="text-sm font-medium text-slate-200 mb-1">Confirmar exclusão</p>
+        <p class="text-sm text-slate-400">
+          Tem certeza de que deseja excluir o fornecedor <strong class="text-white">{{ object.name }}</strong>?
+          Esta ação não pode ser desfeita.
+        </p>
       </div>
     </div>
+    <form method="post" class="flex items-center gap-3">
+      {% csrf_token %}
+      <button type="submit"
+        class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold text-white bg-red-600 hover:bg-red-500 transition-all">
+        <i class="bi bi-trash"></i> Confirmar Exclusão
+      </button>
+      <a href="{% url 'supplier_list' %}"
+        class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold text-slate-300 bg-slate-800 border border-slate-700 hover:bg-slate-700 transition-all">
+        Cancelar
+      </a>
+    </form>
   </div>
+</div>
 {% endblock %}
