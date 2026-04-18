@@ -1,44 +1,304 @@
-{% extends 'base.html' %}
-{% block title %}Login{% endblock %}
+<!DOCTYPE html>
+<html lang="pt-BR" class="h-full">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SGE — Sistema de Gestão de Estoque</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          animation: {
+            'fade-in': 'fadeIn 0.6s ease-out both',
+            'slide-up': 'slideUp 0.5s ease-out both',
+          },
+          keyframes: {
+            fadeIn: {
+              '0%': { opacity: '0' },
+              '100%': { opacity: '1' },
+            },
+            slideUp: {
+              '0%': { opacity: '0', transform: 'translateY(20px)' },
+              '100%': { opacity: '1', transform: 'translateY(0)' },
+            },
+          },
+        },
+      },
+    }
+  </script>
+  <style type="text/tailwindcss">
+    /* Estilo global para remover o autofill azul do Chrome em campos escuros */
+    input:-webkit-autofill,
+    input:-webkit-autofill:hover,
+    input:-webkit-autofill:focus {
+      -webkit-box-shadow: 0 0 0px 1000px #1e293b inset;
+      -webkit-text-fill-color: #e2e8f0;
+      transition: background-color 5000s ease-in-out 0s;
+    }
+  </style>
+</head>
 
-{% block content %}
-<div class="container mt-5">
-  <div class="row justify-content-center">
-    <div class="col-md-6">
-      <div class="card">
-        <div class="card-body">
-          <h5 class="card-title text-center mb-4">Login</h5>
-          <form method="post">
-            {% csrf_token %}
-            <div class="mb-3">
-              <label for="username" class="form-label">Usuário</label>
-              <input type="text" class="form-control" id="username" name="username" required>
-            </div>
-            <div class="mb-3">
-              <label for="password" class="form-label">Senha</label>
-              <input type="password" class="form-control" id="password" name="password" required>
-            </div>
-            <div class="d-grid gap-2">
-              <button type="submit" class="btn btn-primary">Entrar</button>
-            </div>
-          </form>
-          {% if form.errors %}
-            <div class="alert alert-danger mt-4">
-              <ul class="mb-0">
-                {% for field in form %}
-                  {% for error in field.errors %}
-                    <li>{{ error }}</li>
-                  {% endfor %}
-                {% endfor %}
-                {% for error in form.non_field_errors %}
-                  <li>{{ error }}</li>
-                {% endfor %}
-              </ul>
-            </div>
-          {% endif %}
+<body class="h-full bg-gray-950 flex items-center justify-center p-4 font-sans antialiased">
+
+  <!--
+    Fundo com gradiente radial sutil e noise pattern via pseudo-elemento.
+    O gradiente cria profundidade visual sem ser pesado demais.
+  -->
+  <div class="absolute inset-0 overflow-hidden pointer-events-none" aria-hidden="true">
+    <!-- Glow superior esquerdo -->
+    <div class="absolute -top-40 -left-40 w-96 h-96 bg-indigo-600/20 rounded-full blur-3xl"></div>
+    <!-- Glow inferior direito -->
+    <div class="absolute -bottom-40 -right-40 w-96 h-96 bg-violet-600/15 rounded-full blur-3xl"></div>
+    <!-- Glow central sutil -->
+    <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[400px] bg-indigo-900/10 rounded-full blur-3xl"></div>
+  </div>
+
+  <!-- Card principal -->
+  <main
+    class="relative w-full max-w-md animate-slide-up"
+    style="animation-delay: 0.1s;"
+  >
+    <div class="bg-slate-900/80 backdrop-blur-xl border border-slate-700/50 rounded-2xl shadow-2xl shadow-black/50 p-8 sm:p-10">
+
+      <!-- Cabeçalho: logo + título -->
+      <header class="flex flex-col items-center gap-4 mb-8 animate-fade-in" style="animation-delay: 0.2s;">
+
+        <!-- Ícone SVG de caixa/estoque -->
+        <div class="relative flex items-center justify-center">
+          <!-- Halo externo do ícone -->
+          <div class="absolute w-20 h-20 bg-indigo-500/10 rounded-2xl blur-md"></div>
+          <div class="relative flex items-center justify-center w-16 h-16 bg-gradient-to-br from-indigo-500 to-violet-600 rounded-2xl shadow-lg shadow-indigo-500/30">
+            <!-- Ícone de pacote/estoque (SVG inline) -->
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              class="w-8 h-8 text-white"
+              aria-hidden="true"
+            >
+              <path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/>
+              <path d="m3.3 7 8.7 5 8.7-5"/>
+              <path d="M12 22V12"/>
+            </svg>
+          </div>
+        </div>
+
+        <!-- Título e subtítulo -->
+        <div class="text-center space-y-1">
+          <h1 class="text-2xl font-bold tracking-tight text-white">
+            SGE
+          </h1>
+          <p class="text-sm text-slate-400 font-medium tracking-wide uppercase letter-spacing-wider">
+            Sistema de Gestão de Estoque
+          </p>
+        </div>
+
+      </header>
+
+      <!-- Divider decorativo -->
+      <div class="flex items-center gap-3 mb-8" aria-hidden="true">
+        <div class="h-px flex-1 bg-gradient-to-r from-transparent via-slate-700 to-transparent"></div>
+        <span class="text-xs text-slate-600 font-medium">Acesse sua conta</span>
+        <div class="h-px flex-1 bg-gradient-to-r from-transparent via-slate-700 to-transparent"></div>
+      </div>
+
+      <!-- Exibição de erros do formulário Django -->
+      {% if form.errors %}
+      <div
+        class="flex gap-3 p-4 mb-6 bg-red-950/60 border border-red-800/60 rounded-xl animate-fade-in"
+        role="alert"
+        aria-live="polite"
+      >
+        <!-- Ícone de alerta -->
+        <div class="shrink-0 mt-0.5">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="w-5 h-5 text-red-400" aria-hidden="true">
+            <path fill-rule="evenodd" d="M10 18a8 8 0 1 0 0-16 8 8 0 0 0 0 16ZM8.28 7.22a.75.75 0 0 0-1.06 1.06L8.94 10l-1.72 1.72a.75.75 0 1 0 1.06 1.06L10 11.06l1.72 1.72a.75.75 0 1 0 1.06-1.06L11.06 10l1.72-1.72a.75.75 0 0 0-1.06-1.06L10 8.94 8.28 7.22Z" clip-rule="evenodd"/>
+          </svg>
+        </div>
+        <!-- Mensagens de erro -->
+        <div>
+          <p class="text-sm font-semibold text-red-400 mb-1">Falha na autenticação</p>
+          <ul class="space-y-0.5">
+            {% for field in form %}
+              {% for error in field.errors %}
+                <li class="text-sm text-red-300">{{ error }}</li>
+              {% endfor %}
+            {% endfor %}
+            {% for error in form.non_field_errors %}
+              <li class="text-sm text-red-300">{{ error }}</li>
+            {% endfor %}
+          </ul>
         </div>
       </div>
+      {% endif %}
+
+      <!-- Formulário de login -->
+      <form method="post" novalidate class="space-y-5" aria-label="Formulário de login">
+        {% csrf_token %}
+
+        <!-- Campo: Usuário -->
+        <div class="space-y-1.5">
+          <label
+            for="id_username"
+            class="block text-sm font-medium text-slate-300"
+          >
+            Usuário
+          </label>
+          <div class="relative group">
+            <!-- Ícone do campo -->
+            <div class="absolute inset-y-0 left-0 flex items-center pl-3.5 pointer-events-none">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="w-4 h-4 text-slate-500 group-focus-within:text-indigo-400 transition-colors duration-200" aria-hidden="true">
+                <path d="M10 8a3 3 0 1 0 0-6 3 3 0 0 0 0 6ZM3.465 14.493a1.23 1.23 0 0 0 .41 1.412A9.957 9.957 0 0 0 10 18c2.31 0 4.438-.784 6.131-2.1.43-.333.604-.903.408-1.41a7.002 7.002 0 0 0-13.074.003Z"/>
+              </svg>
+            </div>
+            <input
+              type="text"
+              id="id_username"
+              name="username"
+              autocomplete="username"
+              required
+              placeholder="Digite seu usuário"
+              class="w-full pl-10 pr-4 py-2.5 bg-slate-800/70 border border-slate-700/80 text-slate-100 placeholder-slate-500 text-sm rounded-xl
+                     transition-all duration-200
+                     focus:outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 focus:bg-slate-800
+                     hover:border-slate-600"
+            >
+          </div>
+        </div>
+
+        <!-- Campo: Senha -->
+        <div class="space-y-1.5">
+          <label
+            for="id_password"
+            class="block text-sm font-medium text-slate-300"
+          >
+            Senha
+          </label>
+          <div class="relative group">
+            <!-- Ícone do campo -->
+            <div class="absolute inset-y-0 left-0 flex items-center pl-3.5 pointer-events-none">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="w-4 h-4 text-slate-500 group-focus-within:text-indigo-400 transition-colors duration-200" aria-hidden="true">
+                <path fill-rule="evenodd" d="M10 1a4.5 4.5 0 0 0-4.5 4.5V9H5a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6a2 2 0 0 0-2-2h-.5V5.5A4.5 4.5 0 0 0 10 1Zm3 8V5.5a3 3 0 1 0-6 0V9h6Z" clip-rule="evenodd"/>
+              </svg>
+            </div>
+            <input
+              type="password"
+              id="id_password"
+              name="password"
+              autocomplete="current-password"
+              required
+              placeholder="Digite sua senha"
+              class="w-full pl-10 pr-10 py-2.5 bg-slate-800/70 border border-slate-700/80 text-slate-100 placeholder-slate-500 text-sm rounded-xl
+                     transition-all duration-200
+                     focus:outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 focus:bg-slate-800
+                     hover:border-slate-600"
+            >
+            <!-- Toggle mostrar/esconder senha -->
+            <button
+              type="button"
+              id="toggle-password"
+              aria-label="Mostrar ou esconder senha"
+              class="absolute inset-y-0 right-0 flex items-center pr-3.5 text-slate-500 hover:text-indigo-400 transition-colors duration-200"
+            >
+              <!-- Ícone olho aberto (senha oculta) -->
+              <svg id="icon-eye" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="w-4 h-4" aria-hidden="true">
+                <path d="M10 12.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5Z"/>
+                <path fill-rule="evenodd" d="M.664 10.59a1.651 1.651 0 0 1 0-1.186A10.004 10.004 0 0 1 10 3c4.257 0 7.893 2.66 9.336 6.41.147.381.146.804 0 1.186A10.004 10.004 0 0 1 10 17c-4.257 0-7.893-2.66-9.336-6.41ZM14 10a4 4 0 1 1-8 0 4 4 0 0 1 8 0Z" clip-rule="evenodd"/>
+              </svg>
+              <!-- Ícone olho fechado (senha visível) -->
+              <svg id="icon-eye-slash" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="w-4 h-4 hidden" aria-hidden="true">
+                <path fill-rule="evenodd" d="M3.28 2.22a.75.75 0 0 0-1.06 1.06l14.5 14.5a.75.75 0 1 0 1.06-1.06l-1.745-1.745a10.029 10.029 0 0 0 3.3-4.38 1.651 1.651 0 0 0 0-1.185A10.004 10.004 0 0 0 9.999 3a9.956 9.956 0 0 0-4.744 1.194L3.28 2.22ZM7.752 6.69l1.092 1.092a2.5 2.5 0 0 1 3.374 3.373l1.091 1.092a4 4 0 0 0-5.557-5.557Z" clip-rule="evenodd"/>
+                <path d="m10.748 13.93 2.523 2.523a9.987 9.987 0 0 1-3.27.547c-4.258 0-7.894-2.66-9.337-6.41a1.651 1.651 0 0 1 0-1.186A10.007 10.007 0 0 1 2.839 6.02L6.07 9.252a4 4 0 0 0 4.678 4.678Z"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Botão de submit -->
+        <div class="pt-2">
+          <button
+            id="submit-btn"
+            type="submit"
+            class="relative w-full flex items-center justify-center gap-2
+                   py-2.5 px-4 rounded-xl
+                   text-sm font-semibold text-white
+                   bg-gradient-to-r from-indigo-600 to-violet-600
+                   shadow-lg shadow-indigo-500/25
+                   hover:from-indigo-500 hover:to-violet-500
+                   hover:shadow-indigo-500/40 hover:-translate-y-px
+                   active:translate-y-0 active:shadow-md
+                   focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 focus:ring-offset-slate-900
+                   disabled:opacity-60 disabled:cursor-not-allowed disabled:translate-y-0 disabled:shadow-md
+                   transition-all duration-200"
+          >
+            <!-- Estado normal -->
+            <span id="btn-default" class="flex items-center gap-2">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="w-4 h-4" aria-hidden="true">
+                <path fill-rule="evenodd" d="M3 4.25A2.25 2.25 0 0 1 5.25 2h5.5A2.25 2.25 0 0 1 13 4.25v2a.75.75 0 0 1-1.5 0v-2a.75.75 0 0 0-.75-.75h-5.5a.75.75 0 0 0-.75.75v11.5c0 .414.336.75.75.75h5.5a.75.75 0 0 0 .75-.75v-2a.75.75 0 0 1 1.5 0v2A2.25 2.25 0 0 1 10.75 18h-5.5A2.25 2.25 0 0 1 3 15.75V4.25Z" clip-rule="evenodd"/>
+                <path fill-rule="evenodd" d="M6 10a.75.75 0 0 1 .75-.75h9.546l-1.048-.943a.75.75 0 1 1 1.004-1.114l2.5 2.25a.75.75 0 0 1 0 1.114l-2.5 2.25a.75.75 0 1 1-1.004-1.114l1.048-.943H6.75A.75.75 0 0 1 6 10Z" clip-rule="evenodd"/>
+              </svg>
+              Entrar no Sistema
+            </span>
+            <!-- Estado carregando -->
+            <span id="btn-loading" class="hidden flex items-center gap-2">
+              <svg class="animate-spin w-4 h-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" aria-hidden="true">
+                <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"/>
+                <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 0 1 8-8V0C5.373 0 0 5.373 0 12h4z"/>
+              </svg>
+              Entrando...
+            </span>
+          </button>
+        </div>
+
+      </form>
+
+      <!-- Rodapé do card -->
+      <footer class="mt-8 pt-6 border-t border-slate-800/80 text-center">
+        <p class="text-xs text-slate-600">
+          &copy; {% now "Y" %} SGE &mdash; Todos os direitos reservados
+        </p>
+      </footer>
+
     </div>
-  </div>
-</div>
-{% endblock %}
+
+    <!-- Versão do sistema abaixo do card -->
+    <p class="mt-4 text-center text-xs text-slate-700">
+      Versão 1.0 &nbsp;&bull;&nbsp; Acesso restrito a usuários autorizados
+    </p>
+
+  </main>
+
+  <script>
+    // Toggle mostrar/esconder senha
+    const toggleBtn = document.getElementById('toggle-password');
+    const passwordInput = document.getElementById('id_password');
+    const iconEye = document.getElementById('icon-eye');
+    const iconEyeSlash = document.getElementById('icon-eye-slash');
+
+    toggleBtn.addEventListener('click', () => {
+      const isPassword = passwordInput.type === 'password';
+      passwordInput.type = isPassword ? 'text' : 'password';
+      iconEye.classList.toggle('hidden', isPassword);
+      iconEyeSlash.classList.toggle('hidden', !isPassword);
+    });
+
+    // Spinner e desabilitar botão no submit
+    const form = document.querySelector('form');
+    const submitBtn = document.getElementById('submit-btn');
+    const btnDefault = document.getElementById('btn-default');
+    const btnLoading = document.getElementById('btn-loading');
+
+    form.addEventListener('submit', () => {
+      submitBtn.disabled = true;
+      btnDefault.classList.add('hidden');
+      btnLoading.classList.remove('hidden');
+    });
+  </script>
+
+</body>
+</html>
